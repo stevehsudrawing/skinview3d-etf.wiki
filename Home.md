@@ -15,16 +15,16 @@ endorsed by the ETF or skinview3d projects.
 ## 1. What it renders
 
 - transparency on the base skin layer;
-- emissive (glowing) pixels;
+- emissive pixels;
 - blinking eyes;
 - nose (villager and textured);
-- enchanted (glint) overlay;
-- jacket/dress extension (the renderer is deferred).
+- enchanted pixel overlay;
+- jacket/dress extension.
 
 The decoder (`decodeSkin()`) reads every ETF player skin feature -
 the jacket and enchanted data included - and is complete and
-unit-tested; the renderer covers everything except the jacket. See
-[Options](Options) for every knob and
+unit-tested; the renderer draws all six families on a live viewer.
+See [Options](Options) for every knob and
 [Getting Started](Getting-Started) for the integration guide.
 
 ## 2. Install and quick start
@@ -61,7 +61,7 @@ controller.detach();
 - [Getting Started](Getting-Started) - install, attach, lifecycle
   and the standalone decoder;
 - [Options](Options) - the option groups, defaults, runtime setters
-  and the v0.0.1 migration;
+  and the migration notes;
 - [FAQ](FAQ) - common questions and answers.
 
 ## 4. Project links
@@ -70,6 +70,7 @@ controller.detach();
   Vite page with several sample skins and a PNG upload;
 - [npm package](https://www.npmjs.com/package/skinview3d-etf);
 - [Repository](https://github.com/stevehsudrawing/skinview3d-etf);
+- [Issues](https://github.com/stevehsudrawing/skinview3d-etf/issues)
 - [Wiki](https://github.com/stevehsudrawing/skinview3d-etf/wiki) -
   the latest-state mirror of this documentation.
 
