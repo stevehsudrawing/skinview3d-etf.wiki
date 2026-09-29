@@ -50,11 +50,11 @@ The documented defaults are exported as `DEFAULT_ENCHANTED_OPTIONS`.
 
 ### 1.5 Other
 
-| Key            | Default        | Effect                                                                                                   |
-| -------------- | -------------- | -------------------------------------------------------------------------------------------------------- |
-| `bloom`        | `false`        | reserved - accepted and ignored;                                                                         |
+| Key            | Default        | Effect                                                                                                      |
+| -------------- | -------------- | ----------------------------------------------------------------------------------------------------------- |
+| `bloom`        | `false`        | reserved - accepted and ignored;                                                                            |
 | `manageTicker` | `true`         | the controller drives `update(dt)` from the animation slot; see [Getting Started](Getting-Started) §3.3; |
-| `onWarning`    | `console.warn` | warning sink, deduplicated once per message.                                                             |
+| `onWarning`    | `console.warn` | warning sink, deduplicated once per message.                                                                |
 
 ## 2. Runtime setters
 
@@ -73,7 +73,12 @@ the built-in default, while `texture: null` turns the feature off.
 
 ## 3. Texture inputs
 
-Both texture options accept the same `ETFTextureInput` union:
+Both texture options accept the same `ETFTextureInput` union - the
+host's input forms re-used from `skinview-utils`
+([GitHub](https://github.com/bs-community/skinview-utils) | [npm](https://www.npmjs.com/package/skinview-utils))
+(`RemoteImage` / `TextureSource`), plus a pixel buffer and a `three`
+([GitHub](https://github.com/mrdoob/three.js) | [npm](https://www.npmjs.com/package/three))
+`Texture`:
 
 - a URL string;
 - `{ src, crossOrigin?, referrerPolicy? }` for CORS-controlled

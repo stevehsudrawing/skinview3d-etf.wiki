@@ -8,8 +8,12 @@ Install from npm:
 npm install skinview3d-etf
 ```
 
-`skinview3d` and `three` are peer dependencies; install the versions
-your viewer already uses.
+`skinview3d`
+([GitHub](https://github.com/bs-community/skinview3d) | [npm](https://www.npmjs.com/package/skinview3d))
+and `three`
+([GitHub](https://github.com/mrdoob/three.js) | [npm](https://www.npmjs.com/package/three))
+are peer dependencies; install the versions your viewer already
+uses.
 
 ## 2. Attach the features
 
@@ -85,6 +89,33 @@ import { decodeSkin } from "skinview3d-etf";
 const result = decodeSkin(imageData);
 // result.skin, result.emissive?.mask, result.blink?.frames, ...
 ```
+
+The decoder is also published as the standalone `etf-skin-decoder`
+([GitHub](https://github.com/stevehsudrawing/etf-skin-decoder) | [npm](https://www.npmjs.com/package/etf-skin-decoder))
+package; `skinview3d-etf` depends on it and
+re-exports its API for the rest of the v0.0.x line. New code should
+**import it from `etf-skin-decoder`** directly.
+
+Interop: any canvas works through `getImageData()` - including one
+painted by the host's utility layer `skinview-utils`
+([GitHub](https://github.com/bs-community/skinview-utils) | [npm](https://www.npmjs.com/package/skinview-utils)):
+
+```ts
+import { loadSkinToCanvas } from "skinview-utils";
+
+const canvas = document.createElement("canvas");
+loadSkinToCanvas(canvas, image); // converts legacy skins too
+const context = canvas.getContext("2d");
+const result = decodeSkin(
+  context.getImageData(0, 0, canvas.width, canvas.height),
+);
+```
+
+The live viewer takes the same route: `SkinViewer.loadSkin()` paints
+its skin canvas through `loadSkinToCanvas()` before the extension
+reads it, so a skin with zero transparent pixels first loses the
+regions the host's opaque-background fix clears (see
+[FAQ](FAQ) §7).
 
 Any other size decodes as `supported: false` with a warning and no
 features; a malformed buffer throws a `TypeError`. A skin without

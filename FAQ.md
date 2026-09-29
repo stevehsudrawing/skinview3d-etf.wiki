@@ -120,7 +120,9 @@ the next `controller.refresh()` call.
 
 ## 4. Does it work next to skinview3d-blockbench?
 
-Yes - coexistence is a design goal. Both extensions add to the
+Yes - coexistence with `skinview3d-blockbench`
+([GitHub](https://github.com/Andcool-Systems/skinview3d-blockbench-animation) | [npm](https://www.npmjs.com/package/skinview3d-blockbench))
+is a design goal. Both extensions add to the
 existing scene without rebuilding it; when another provider takes
 the `viewer.animation` slot, the ETF ticker hooks through
 `addAnimation()` instead of seizing the slot. Call
@@ -140,7 +142,26 @@ Yes: pass `manageTicker: false` and call `controller.update(dt)`
 with the elapsed seconds. Blinking (in the `"auto"` state) and the
 scrolling enchanted pattern follow that clock.
 
-## 7. Still stuck?
+## 7. Why do some features vanish for a fully opaque skin?
+
+`skinview3d`
+([GitHub](https://github.com/bs-community/skinview3d) | [npm](https://www.npmjs.com/package/skinview3d))
+paints every skin through `loadSkinToCanvas()` from `skinview-utils`
+([GitHub](https://github.com/bs-community/skinview-utils) | [npm](https://www.npmjs.com/package/skinview-utils)),
+which applies the upstream "opaque background
+fix": a skin with no transparent pixel at all has its helmet faces
+and most of its layer-2 band (`y 32-63`) cleared first. ETF data can
+live exactly there - the jacket's leg sources, the marker pattern
+boxes 3 and 4, and the deprecated floating-face nose pixels - so the
+jacket's shell comes out textureless and the emissive / nose data
+never decodes in the live viewer; blink, the slots and the marker
+itself are unaffected. Keep any single
+transparent pixel (most skins have unused regions that stay
+transparent) and nothing changes. `decodeSkin()` on the raw pixels
+is unaffected too; the demo's preview tab shows what a skin actually
+carries.
+
+## 8. Still stuck?
 
 If nothing here covers your case, open an
 [issue](https://github.com/stevehsudrawing/skinview3d-etf/issues):
